@@ -1,0 +1,160 @@
+/* Malyx — shared tokens */
+:root {
+  --bg-0: oklch(0.08 0.008 250);
+  --bg-1: oklch(0.12 0.01 250);
+  --bg-2: oklch(0.18 0.012 250);
+  --ink-0: oklch(0.94 0.005 80);
+  --ink-1: oklch(0.78 0.008 80);
+  --ink-2: oklch(0.55 0.01 250);
+  --ink-3: oklch(0.38 0.012 250);
+  --ember: oklch(0.72 0.17 45);
+  --ember-glow: oklch(0.78 0.19 50);
+  --ember-deep: oklch(0.52 0.18 35);
+  --blood: oklch(0.42 0.14 25);
+  --rule: oklch(0.28 0.012 250);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { background: #000; color: var(--ink-0); font-family: "Inter", system-ui, sans-serif; }
+
+@font-face { font-display: swap; }
+
+.font-display {
+  font-family: "Cinzel", "Trajan Pro", "Cormorant Garamond", serif;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+.font-mono {
+  font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* Steam Deck 1280x800 stage */
+.stage {
+  width: 1280px;
+  height: 800px;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-0);
+  color: var(--ink-0);
+  user-select: none;
+}
+
+/* Shared atmosphere layers */
+.vignette {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 90% 70% at 50% 60%, transparent 30%, rgba(0,0,0,0.55) 75%, rgba(0,0,0,0.92) 100%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, oklch(0.18 0.06 35 / 0.18), transparent 60%);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.scanline-grain {
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 6;
+}
+
+/* Ash particles container */
+.ash-layer { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
+
+.ash {
+  position: absolute;
+  width: 2px; height: 2px;
+  background: var(--ink-1);
+  border-radius: 50%;
+  opacity: 0;
+  filter: blur(0.4px);
+  animation: ash-fall linear infinite;
+}
+.ash.ember {
+  background: var(--ember);
+  box-shadow: 0 0 6px var(--ember-glow), 0 0 12px var(--ember-deep);
+  width: 1.5px; height: 1.5px;
+}
+
+@keyframes ash-fall {
+  0%   { transform: translate3d(0, -20px, 0); opacity: 0; }
+  10%  { opacity: var(--max-opacity, 0.6); }
+  50%  { transform: translate3d(var(--drift, 30px), 50vh, 0) rotate(180deg); }
+  90%  { opacity: var(--max-opacity, 0.6); }
+  100% { transform: translate3d(calc(var(--drift, 30px) * 2), 110vh, 0) rotate(360deg); opacity: 0; }
+}
+
+/* Glyph rule */
+.glyph-rule {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--ink-3);
+}
+.glyph-rule::before, .glyph-rule::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rule), transparent);
+}
+
+/* Tower silhouette (shared SVG-as-bg) */
+.tower-bg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 480px; height: 720px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.55;
+}
+
+/* Footer input hints */
+.input-hints {
+  position: absolute;
+  bottom: 18px; left: 32px; right: 32px;
+  display: flex; align-items: center; gap: 22px;
+  font-size: 11px;
+  color: var(--ink-2);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  z-index: 20;
+}
+.hint { display: inline-flex; align-items: center; gap: 8px; }
+.key {
+  display: inline-grid; place-items: center;
+  min-width: 22px; height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--ink-3);
+  border-radius: 4px;
+  background: rgba(0,0,0,0.4);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--ink-1);
+  letter-spacing: 0;
+}
+.pad {
+  display: inline-grid; place-items: center;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-3);
+  background: rgba(0,0,0,0.4);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--ink-1);
+  font-weight: 700;
+}
+.pad.a { color: oklch(0.78 0.16 145); border-color: oklch(0.55 0.12 145 / 0.6); }
+.pad.b { color: oklch(0.7 0.18 25); border-color: oklch(0.5 0.14 25 / 0.6); }
+.pad.x { color: oklch(0.72 0.14 240); border-color: oklch(0.5 0.12 240 / 0.6); }
+.pad.y { color: oklch(0.82 0.14 95); border-color: oklch(0.6 0.12 95 / 0.6); }
+
+/* Version corner */
+.version {
+  position: absolute;
+  bottom: 18px;
+  right: 32px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--ink-3);
+  z-index: 20;
+}
