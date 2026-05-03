@@ -1,0 +1,23 @@
+[gd_scene load_steps=7 format=3 uid="uid://malyx-menuitem"]
+
+[ext_resource type="Script" path="res://scenes/menu/MenuItem.gd" id="1_mi"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5"]
+
+[node name="MenuItem" type="Button"]
+custom_minimum_size = Vector2(380, 44)
+focus_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_2")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_4")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_5")
+script = ExtResource("1_mi")

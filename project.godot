@@ -16,17 +16,19 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Malyx"
 run/main_scene="res://scenes/test_level.tscn"
-config/features=PackedStringArray("4.6", "Forward Plus")
+config/features=PackedStringArray("4.6", "GL Compatibility")
 
 [autoload]
 
 InputManager="*res://scripts/input_manager.gd"
+Colors="*res://autoloads/Colors.gd"
 
 [display]
 
 window/size/viewport_width=1280
-window/size/viewport_height=720
+window/size/viewport_height=800
 window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
 
 [rendering]
 

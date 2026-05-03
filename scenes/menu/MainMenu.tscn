@@ -1,0 +1,382 @@
+[gd_scene load_steps=8 format=3 uid="uid://malyx-mainmenu"]
+
+[ext_resource type="Script" path="res://scenes/menu/MainMenu.gd" id="1_mm"]
+[ext_resource type="Shader" path="res://shaders/background.gdshader" id="2_bg"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="3_vig"]
+[ext_resource type="Shader" path="res://shaders/scanline.gdshader" id="4_scl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bg"]
+shader = ExtResource("2_bg")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vig"]
+shader = ExtResource("3_vig")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scl"]
+shader = ExtResource("4_scl")
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mm")
+
+[node name="Background" type="Control" parent="."]
+z_index = 0
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BackgroundGradient" type="ColorRect" parent="Background"]
+material = SubResource("ShaderMaterial_bg")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MountainRidgeFar" type="Polygon2D" parent="Background"]
+position = Vector2(0, 520)
+color = Color(0.102, 0.110, 0.133, 0.7)
+polygon = PackedVector2Array(0, 280, 0, 220, 80, 200, 160, 230, 240, 180, 340, 210, 440, 170, 560, 200, 680, 160, 800, 200, 920, 180, 1060, 220, 1180, 190, 1280, 230, 1280, 280)
+
+[node name="MountainRidgeNear" type="Polygon2D" parent="Background"]
+position = Vector2(0, 520)
+color = Color(0.067, 0.075, 0.094, 0.9)
+polygon = PackedVector2Array(0, 280, 0, 250, 100, 240, 220, 260, 360, 235, 500, 255, 640, 230, 780, 250, 920, 240, 1080, 260, 1220, 245, 1280, 255, 1280, 280)
+
+[node name="TowerGroup" type="Node2D" parent="Background"]
+position = Vector2(640, 800)
+rotation_degrees = -2.4
+
+[node name="TowerContent" type="Node2D" parent="Background/TowerGroup"]
+position = Vector2(-240, -720)
+
+[node name="TowerBody" type="Polygon2D" parent="Background/TowerGroup/TowerContent"]
+color = Color(0, 0, 0, 0.88)
+polygon = PackedVector2Array(200, 720, 198, 690, 188, 670, 192, 600, 180, 580, 184, 520, 174, 500, 178, 420, 168, 400, 174, 320, 166, 300, 172, 230, 164, 210, 172, 150, 168, 130, 178, 100, 188, 80, 200, 64, 196, 52, 210, 38, 206, 24, 220, 14, 218, 4, 232, 0, 244, 22, 240, 36, 252, 56, 248, 72, 264, 92, 274, 116, 268, 132, 280, 156, 274, 178, 286, 210, 280, 230, 290, 260, 284, 300, 296, 320, 288, 380, 296, 410, 290, 460, 300, 490, 292, 540, 302, 570, 294, 620, 300, 660, 286, 690, 290, 720)
+
+[node name="TowerGroundRubble" type="Polygon2D" parent="Background/TowerGroup/TowerContent"]
+color = Color(0, 0, 0, 0.75)
+polygon = PackedVector2Array(0, 720, 0, 698, 30, 695, 60, 705, 100, 692, 140, 700, 180, 690, 220, 705, 260, 695, 300, 708, 340, 696, 390, 702, 440, 690, 480, 700, 480, 720)
+
+[node name="Crack1" type="Line2D" parent="Background/TowerGroup/TowerContent"]
+width = 1.5
+default_color = Color(0, 0, 0, 0.9)
+points = PackedVector2Array(196, 360, 220, 358, 216, 372, 240, 370, 236, 384, 268, 380)
+
+[node name="Crack2" type="Line2D" parent="Background/TowerGroup/TowerContent"]
+width = 1.2
+default_color = Color(0, 0, 0, 0.85)
+points = PackedVector2Array(184, 480, 210, 478, 206, 492, 232, 490)
+
+[node name="MissingChunk" type="Polygon2D" parent="Background/TowerGroup/TowerContent"]
+color = Color(0, 0, 0, 0.95)
+polygon = PackedVector2Array(168, 250, 180, 245, 184, 268, 174, 280)
+
+[node name="DebrisFloat1" type="Polygon2D" parent="Background/TowerGroup/TowerContent"]
+color = Color(0.059, 0.067, 0.086, 0.7)
+polygon = PackedVector2Array(226, -2, 230, -10, 234, -2)
+
+[node name="DebrisFloat2" type="Polygon2D" parent="Background/TowerGroup/TowerContent"]
+color = Color(0.059, 0.067, 0.086, 0.6)
+polygon = PackedVector2Array(248, 14, 252, 6, 256, 16)
+
+[node name="WindowSlit1" type="ColorRect" parent="Background/TowerGroup/TowerContent"]
+unique_name_in_owner = true
+offset_left = 228.0
+offset_top = 180.0
+offset_right = 230.0
+offset_bottom = 189.0
+color = Color(0.784, 0.627, 0.220, 1.0)
+modulate = Color(1, 1, 1, 0.7)
+
+[node name="WindowSlit2" type="ColorRect" parent="Background/TowerGroup/TowerContent"]
+unique_name_in_owner = true
+offset_left = 240.0
+offset_top = 320.0
+offset_right = 241.5
+offset_bottom = 327.0
+color = Color(0.784, 0.627, 0.220, 1.0)
+modulate = Color(1, 1, 1, 0.5)
+
+[node name="Erosion1" type="ColorRect" parent="Background/TowerGroup/TowerContent"]
+offset_left = 204.0
+offset_top = 498.0
+offset_right = 208.0
+offset_bottom = 502.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Erosion2" type="ColorRect" parent="Background/TowerGroup/TowerContent"]
+offset_left = 278.0
+offset_top = 538.0
+offset_right = 281.0
+offset_bottom = 541.0
+color = Color(0, 0, 0, 0.55)
+
+[node name="Erosion3" type="ColorRect" parent="Background/TowerGroup/TowerContent"]
+offset_left = 192.0
+offset_top = 598.0
+offset_right = 196.0
+offset_bottom = 602.0
+color = Color(0, 0, 0, 0.55)
+
+[node name="Erosion4" type="ColorRect" parent="Background/TowerGroup/TowerContent"]
+offset_left = 272.0
+offset_top = 418.0
+offset_right = 275.0
+offset_bottom = 421.0
+color = Color(0, 0, 0, 0.5)
+
+[node name="ParticleLayer" type="Node2D" parent="."]
+
+[node name="AshParticles" type="GPUParticles2D" parent="ParticleLayer"]
+unique_name_in_owner = true
+position = Vector2(640, 0)
+amount = 150
+lifetime = 18.0
+preprocess = 9.0
+emitting = true
+
+[node name="EmberParticles" type="GPUParticles2D" parent="ParticleLayer"]
+unique_name_in_owner = true
+position = Vector2(640, 0)
+amount = 27
+lifetime = 12.0
+preprocess = 6.0
+emitting = true
+
+[node name="Vignette" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_vig")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScanlineGrain" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_scl")
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ForegroundRubble" type="Polygon2D" parent="."]
+position = Vector2(0, 660)
+color = Color(0, 0, 0, 0.92)
+polygon = PackedVector2Array(0, 140, 0, 100, 85, 98, 180, 110, 320, 95, 450, 99, 560, 90, 720, 100, 855, 97, 980, 105, 1140, 95, 1280, 110, 1280, 140)
+
+[node name="UI" type="Control" parent="."]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleBlock" type="VBoxContainer" parent="UI"]
+layout_mode = 1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 400.0
+offset_bottom = 300.0
+theme_override_constants/separation = 4
+
+[node name="EyebrowLabel" type="Label" parent="UI/TitleBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "⌁ THE TOWER REMEMBERS ⌁"
+
+[node name="GameTitle" type="Label" parent="UI/TitleBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "MALYX"
+
+[node name="TitleRule" type="ColorRect" parent="UI/TitleBlock"]
+layout_mode = 2
+custom_minimum_size = Vector2(180, 1)
+color = Color(0.839, 0.761, 0.510, 1.0)
+
+[node name="Subtitle" type="Label" parent="UI/TitleBlock"]
+layout_mode = 2
+text = "A ROGUE-LITE ASCENT"
+
+[node name="MenuStack" type="VBoxContainer" parent="UI"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 92.0
+offset_top = 320.0
+offset_right = 480.0
+offset_bottom = 600.0
+theme_override_constants/separation = 2
+
+[node name="CharacterCard" type="PanelContainer" parent="UI"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -312.0
+offset_top = 96.0
+offset_right = -32.0
+offset_bottom = 580.0
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/CharacterCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/CharacterCard/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CardHeader" type="HBoxContainer" parent="UI/CharacterCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VesselLabel" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer/CardHeader"]
+layout_mode = 2
+text = "VESSEL"
+size_flags_horizontal = 3
+
+[node name="ActiveTag" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer/CardHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "◆ ACTIVE"
+
+[node name="CharName" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ASHKEEPER"
+
+[node name="CharSub" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ECHO · LV 17"
+
+[node name="Portrait" type="Control" parent="UI/CharacterCard/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(240, 110)
+
+[node name="LastAscentLabel" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "LAST ASCENT"
+
+[node name="FloorRow" type="HBoxContainer" parent="UI/CharacterCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="FloorLabel" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer/FloorRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "FLOOR 23"
+size_flags_horizontal = 3
+
+[node name="FloorMax" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer/FloorRow"]
+layout_mode = 2
+text = "/ 100"
+
+[node name="RunProgressBar" type="ProgressBar" parent="UI/CharacterCard/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 23.0
+show_percentage = false
+
+[node name="StatsGrid" type="GridContainer" parent="UI/CharacterCard/MarginContainer/VBoxContainer"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 4
+
+[node name="StatDeathsKey" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer/StatsGrid"]
+layout_mode = 2
+text = "DEATHS"
+
+[node name="StatDeaths" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer/StatsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "47"
+
+[node name="StatRelicsKey" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer/StatsGrid"]
+layout_mode = 2
+text = "RELICS"
+
+[node name="StatRelics" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer/StatsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "12"
+
+[node name="StatRunTimeKey" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer/StatsGrid"]
+layout_mode = 2
+text = "RUN TIME"
+
+[node name="StatRunTime" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer/StatsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1:42:08"
+
+[node name="StatEchoesKey" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer/StatsGrid"]
+layout_mode = 2
+text = "ECHOES"
+
+[node name="StatEchoes" type="Label" parent="UI/CharacterCard/MarginContainer/VBoxContainer/StatsGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "3,841"
+
+[node name="InputHints" type="Label" parent="UI"]
+layout_mode = 1
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 0.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -40.0
+offset_right = 600.0
+offset_bottom = -18.0
+grow_vertical = 0
+text = "[ A ] Select   [ B ] Back   [ L ] Navigate   [ Enter ] Select   [ Esc ] Quit"
+
+[node name="VersionStamp" type="Label" parent="UI"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -40.0
+offset_right = -32.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+horizontal_alignment = 2
+text = "v 0.4.2 · BUILD 1147 · ALPHA"
