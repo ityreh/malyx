@@ -137,7 +137,7 @@ color = Color(0, 0, 0, 0.5)
 
 [node name="ParticleLayer" type="Node2D" parent="."]
 
-[node name="AshParticles" type="GPUParticles2D" parent="ParticleLayer"]
+[node name="AshParticles" type="CPUParticles2D" parent="ParticleLayer"]
 unique_name_in_owner = true
 position = Vector2(640, 0)
 amount = 150
@@ -145,7 +145,7 @@ lifetime = 18.0
 preprocess = 9.0
 emitting = true
 
-[node name="EmberParticles" type="GPUParticles2D" parent="ParticleLayer"]
+[node name="EmberParticles" type="CPUParticles2D" parent="ParticleLayer"]
 unique_name_in_owner = true
 position = Vector2(640, 0)
 amount = 27
@@ -229,8 +229,8 @@ anchor_bottom = 0.0
 offset_left = 92.0
 offset_top = 320.0
 offset_right = 480.0
-offset_bottom = 600.0
-theme_override_constants/separation = 2
+offset_bottom = 614.0
+theme_override_constants/separation = 4
 
 [node name="CharacterCard" type="PanelContainer" parent="UI"]
 unique_name_in_owner = true

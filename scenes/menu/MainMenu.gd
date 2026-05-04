@@ -32,8 +32,8 @@ var _save := {
 @onready var _portrait:        Control        = %Portrait
 @onready var _window_slit_1:   ColorRect      = %WindowSlit1
 @onready var _window_slit_2:   ColorRect      = %WindowSlit2
-@onready var _ash_particles:   GPUParticles2D = %AshParticles
-@onready var _ember_particles: GPUParticles2D = %EmberParticles
+@onready var _ash_particles:   CPUParticles2D = %AshParticles
+@onready var _ember_particles: CPUParticles2D = %EmberParticles
 @onready var _character_card:  PanelContainer = %CharacterCard
 
 # Menu item data: [label_text, action_id, is_primary]
@@ -232,38 +232,60 @@ func _format_number(n: int) -> String:
 # ---------------------------------------------------------------------------
 
 func _setup_particles() -> void:
-	# Ash particles
-	var ash_mat := ParticleProcessMaterial.new()
-	ash_mat.particle_flag_disable_z = true
-	ash_mat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	ash_mat.emission_box_extents = Vector3(640.0, 2.0, 0.0)
-	ash_mat.direction = Vector3(0.0, 1.0, 0.0)
-	ash_mat.spread = 25.0
-	ash_mat.initial_velocity_min = 40.0
-	ash_mat.initial_velocity_max = 80.0
-	ash_mat.gravity = Vector3(0.0, 0.0, 0.0)
-	ash_mat.scale_min = 1.0
-	ash_mat.scale_max = 3.0
-	ash_mat.color = Color(0.761, 0.757, 0.733, 0.55)
-	_ash_particles.process_material = ash_mat
+	var ash_tex := _make_soft_circle_texture(8)
+	var emb_tex := _make_soft_circle_texture(6)
 
-	# Ember particles
-	var emb_mat := ParticleProcessMaterial.new()
-	emb_mat.particle_flag_disable_z = true
-	emb_mat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
-	emb_mat.emission_box_extents = Vector3(640.0, 2.0, 0.0)
-	emb_mat.direction = Vector3(0.0, 1.0, 0.0)
-	emb_mat.spread = 30.0
-	emb_mat.initial_velocity_min = 35.0
-	emb_mat.initial_velocity_max = 70.0
-	emb_mat.gravity = Vector3(0.0, 0.0, 0.0)
-	emb_mat.scale_min = 1.0
-	emb_mat.scale_max = 2.5
-	emb_mat.color = Colors.EMBER
-	_ember_particles.process_material = emb_mat
+	# Shared lifetime alpha ramp: fade in → hold → fade out
+	var lifetime_fade := Gradient.new()
+	lifetime_fade.colors  = PackedColorArray([Color(1,1,1,0), Color(1,1,1,1), Color(1,1,1,1), Color(1,1,1,0)])
+	lifetime_fade.offsets = PackedFloat32Array([0.0, 0.12, 0.80, 1.0])
+
+	# Per-particle alpha variation for ash: 0.3–0.8 random at birth
+	var ash_init := Gradient.new()
+	ash_init.colors  = PackedColorArray([Color(1,1,1,0.3), Color(1,1,1,0.8)])
+	ash_init.offsets = PackedFloat32Array([0.0, 1.0])
+
+	# Ash particles — 2 px dots drifting down with gentle horizontal sway
+	_ash_particles.emission_shape        = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	_ash_particles.emission_rect_extents = Vector2(640.0, 2.0)
+	_ash_particles.direction             = Vector2(0.0, 1.0)
+	_ash_particles.spread                = 45.0   # ±40 px/s horizontal at avg velocity
+	_ash_particles.initial_velocity_min  = 40.0
+	_ash_particles.initial_velocity_max  = 80.0
+	_ash_particles.gravity               = Vector2.ZERO
+	_ash_particles.lifetime_randomness   = 0.30
+	_ash_particles.scale_amount_min      = 0.25   # 8 px tex × 0.25 = 2 px
+	_ash_particles.scale_amount_max      = 0.50   # 8 px tex × 0.50 = 4 px  (design: 1–3 px)
+	_ash_particles.color                 = Colors.INK_1
+	_ash_particles.color_ramp            = lifetime_fade
+	_ash_particles.color_initial_ramp    = ash_init
+	_ash_particles.texture               = ash_tex
+	_ash_particles.restart()
+
+	# Per-particle alpha variation for embers
+	var emb_init := Gradient.new()
+	emb_init.colors  = PackedColorArray([Color(1,1,1,0.4), Color(1,1,1,0.9)])
+	emb_init.offsets = PackedFloat32Array([0.0, 1.0])
+
+	# Ember particles — additive blend for warm glow, slightly smaller than ash
+	_ember_particles.emission_shape        = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	_ember_particles.emission_rect_extents = Vector2(640.0, 2.0)
+	_ember_particles.direction             = Vector2(0.0, 1.0)
+	_ember_particles.spread                = 35.0
+	_ember_particles.initial_velocity_min  = 35.0
+	_ember_particles.initial_velocity_max  = 70.0
+	_ember_particles.gravity               = Vector2.ZERO
+	_ember_particles.lifetime_randomness   = 0.25
+	_ember_particles.scale_amount_min      = 0.18   # 6 px tex × 0.18 ≈ 1.1 px
+	_ember_particles.scale_amount_max      = 0.35   # 6 px tex × 0.35 ≈ 2.1 px (design: 1–2.5 px)
+	_ember_particles.color                 = Colors.EMBER
+	_ember_particles.color_ramp            = lifetime_fade
+	_ember_particles.color_initial_ramp    = emb_init
+	_ember_particles.texture               = emb_tex
 	var emb_ci := CanvasItemMaterial.new()
 	emb_ci.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	_ember_particles.material = emb_ci
+	_ember_particles.restart()
 
 
 # ---------------------------------------------------------------------------
@@ -373,3 +395,17 @@ func _make_label_settings(font_path: String, size: int, color: Color, spacing: i
 		fv.spacing_glyph = spacing
 		ls.font = fv
 	return ls
+
+
+static func _make_soft_circle_texture(diameter: int) -> GradientTexture2D:
+	var grad := Gradient.new()
+	grad.colors  = PackedColorArray([Color.WHITE, Color(1.0, 1.0, 1.0, 0.0)])
+	grad.offsets = PackedFloat32Array([0.0, 1.0])
+	var tex := GradientTexture2D.new()
+	tex.gradient  = grad
+	tex.width     = diameter
+	tex.height    = diameter
+	tex.fill      = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to   = Vector2(1.0, 0.5)
+	return tex
